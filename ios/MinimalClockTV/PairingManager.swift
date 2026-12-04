@@ -15,7 +15,7 @@ final class PairingManager: ObservableObject {
         let newCode = Self.generateCode()
         code = newCode
         errorMessage = nil
-        qrImage = Self.makeQRImage(for: "https://time.ivaan.cc/?pair=\(newCode)")
+        qrImage = Self.makeQRImage(for: "https://clock.gominimal.app/?pair=\(newCode)")
 
         pollTask?.cancel()
         pollTask = Task {

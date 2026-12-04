@@ -5,7 +5,7 @@ import '../../core/services/tv_pairing_service.dart';
 /// Sign-in-by-QR screen, shown on Android TV (where typing an email and
 /// password with a remote is painful) and reachable from the phone's own
 /// auth screen too. Shows a QR code + short fallback code; scanning it on
-/// time.ivaan.cc while signed in on the phone completes the sign-in here.
+/// clock.gominimal.app while signed in on the phone completes the sign-in here.
 class TvPairingScreen extends StatefulWidget {
   const TvPairingScreen({super.key});
 
@@ -89,7 +89,7 @@ class _TvPairingScreenState extends State<TvPairingScreen> {
                 style: TextStyle(color: color.withOpacity(0.55)),
               ),
               Text(
-                'time.ivaan.cc',
+                'clock.gominimal.app',
                 style: TextStyle(color: color, fontWeight: FontWeight.w600),
               ),
               Text(

@@ -61,7 +61,7 @@ class TvPairingService {
   }
 
   String get pairingUrl =>
-      _code == null ? '' : 'https://time.ivaan.cc/?pair=$_code';
+      _code == null ? '' : 'https://clock.gominimal.app/?pair=$_code';
 
   void stop() {
     _pollTimer?.cancel();

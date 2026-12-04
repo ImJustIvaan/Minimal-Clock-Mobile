@@ -129,7 +129,7 @@ class _SettingsBody extends ConsumerWidget {
                   ),
                   _LinkRow(
                     label: 'Visit the Minimal Clock website',
-                    url: 'https://time.ivaan.cc',
+                    url: 'https://clock.gominimal.app',
                   ),
                 ]),
                 const SizedBox(height: 48),

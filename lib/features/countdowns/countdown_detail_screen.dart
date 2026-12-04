@@ -8,7 +8,7 @@ import '../../core/services/notification_service.dart';
 import '../../shared/widgets/tv_focusable.dart';
 import 'widgets/countdown_tile.dart';
 
-const String kCountdownShareBaseUrl = 'https://time.ivaan.cc/?c=';
+const String kCountdownShareBaseUrl = 'https://clock.gominimal.app/?c=';
 
 class CountdownDetailScreen extends ConsumerStatefulWidget {
   final String countdownId;

@@ -39,7 +39,7 @@ struct SignInQRView: View {
             VStack(spacing: 8) {
                 Text("Scan the QR code, or go to")
                     .foregroundColor(.secondary)
-                Text("time.ivaan.cc").fontWeight(.semibold)
+                Text("clock.gominimal.app").fontWeight(.semibold)
                 Text("and enter this code:")
                     .foregroundColor(.secondary)
                 Text(pairing.code)

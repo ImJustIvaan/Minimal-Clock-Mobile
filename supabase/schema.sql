@@ -62,7 +62,7 @@ create index if not exists countdown_follows_user_id_idx on public.countdown_fol
 create index if not exists countdown_follows_countdown_id_idx on public.countdown_follows (countdown_id);
 
 -- TV sign-in pairing (Apple TV and Android TV both use this): the TV shows
--- a short random code (+ QR code linking to time.ivaan.cc/pair?code=...).
+-- a short random code (+ QR code linking to clock.gominimal.app/pair?code=...).
 -- The user opens that link signed in on their phone/computer, confirms, and
 -- the site fills in this row with their session tokens. The TV polls for
 -- that code and picks the tokens up.
