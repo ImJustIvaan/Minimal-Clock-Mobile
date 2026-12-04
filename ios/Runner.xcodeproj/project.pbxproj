@@ -29,11 +29,16 @@
 		FDF6A378F58F0120274065BF /* StopwatchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B14C6EB97470784A082C1C7F /* StopwatchView.swift */; };
 		DBBCA9CE302AA2FA0F8DA526 /* CountdownDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B2C487E45D1A7DF31B71B00 /* CountdownDetailView.swift */; };
 		74858FAF1ED2DC5600515810 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74858FAE1ED2DC5600515810 /* AppDelegate.swift */; };
+		F8DF07E5048C10CE612F592C /* TimerActivityAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83CD39AF75993BF4E264E02E /* TimerActivityAttributes.swift */; };
+		11DDF4217AEF9EBBB74E85C2 /* LiveActivityManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44CD64B817FC530297DBEFD3 /* LiveActivityManager.swift */; };
 		77D8CF9CE890D7342D1B91C4 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 11C6CA5AA9B4A04F6716764C /* Foundation.framework */; };
 		7884E8682EC3CC0700C636F2 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7884E8672EC3CC0400C636F2 /* SceneDelegate.swift */; };
 		78A318202AECB46A00862997 /* FlutterGeneratedPluginSwiftPackage in Frameworks */ = {isa = PBXBuildFile; productRef = 78A3181F2AECB46A00862997 /* FlutterGeneratedPluginSwiftPackage */; };
+		2076FFFFAD8B889A8CD79391 /* ActivityKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F552C29492A6ED8EBD8C2948 /* ActivityKit.framework */; };
 		85EC1C8D1FD16A2BEF59706A /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0B3AA60D08293270F8008C33 /* SwiftUI.framework */; };
 		8A0E7FAB7A7D5668C20E6084 /* MinimalClockWidgetBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2909E3C771038A6457D133F /* MinimalClockWidgetBundle.swift */; };
+		B20AF1396F156FD4F7ADE652 /* TimerActivityAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83CD39AF75993BF4E264E02E /* TimerActivityAttributes.swift */; };
+		2511EEA50679481767F8EFCB /* TimerLiveActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4497A240B8BF57BFC52C3CB8 /* TimerLiveActivity.swift */; };
 		8DC8B6629DF54327F51354EE /* MinimalClockWatchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 42670F83FB89AB67B4BC0434 /* MinimalClockWatchApp.swift */; };
 		97C146FC1CF9000F007C117D /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 97C146FA1CF9000F007C117D /* Main.storyboard */; };
 		97C146FE1CF9000F007C117D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 97C146FD1CF9000F007C117D /* Assets.xcassets */; };
@@ -51,6 +56,7 @@
 		E6D6F2C7D69836A641F7EE7E /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 660A6B5E860191BDA770687B /* SwiftUI.framework */; };
 		EF401F604A08322CEE198721 /* SupabaseTVService.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF35506C0DF838034A725896 /* SupabaseTVService.swift */; };
 		FBD8CC5F496699E997D4762B /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C095F72BC6CD23A4E0CA3F5C /* WidgetKit.framework */; };
+		F8E43AA4B9BD6BF7D2B90D4B /* ActivityKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F552C29492A6ED8EBD8C2948 /* ActivityKit.framework */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -124,6 +130,9 @@
 		67B57D183AD8A177F63A7FE9 /* MinimalClockWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MinimalClockWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		74858FAD1ED2DC5600515810 /* Runner-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "Runner-Bridging-Header.h"; sourceTree = "<group>"; };
 		74858FAE1ED2DC5600515810 /* AppDelegate.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		83CD39AF75993BF4E264E02E /* TimerActivityAttributes.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = TimerActivityAttributes.swift; sourceTree = "<group>"; };
+		44CD64B817FC530297DBEFD3 /* LiveActivityManager.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LiveActivityManager.swift; sourceTree = "<group>"; };
+		4497A240B8BF57BFC52C3CB8 /* TimerLiveActivity.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = TimerLiveActivity.swift; sourceTree = "<group>"; };
 		75500E6A37FA94756B7A2B81 /* TimerView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = TimerView.swift; sourceTree = "<group>"; };
 		B14C6EB97470784A082C1C7F /* StopwatchView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = StopwatchView.swift; sourceTree = "<group>"; };
 		4B2C487E45D1A7DF31B71B00 /* CountdownDetailView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CountdownDetailView.swift; sourceTree = "<group>"; };
@@ -156,6 +165,7 @@
 		B3D06D40A49246784489A8C9 /* CountdownsView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CountdownsView.swift; sourceTree = "<group>"; };
 		B9329B04099DC9D6FBE01138 /* MinimalClockTVApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MinimalClockTVApp.swift; sourceTree = "<group>"; };
 		C095F72BC6CD23A4E0CA3F5C /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk/System/Library/Frameworks/WidgetKit.framework; sourceTree = DEVELOPER_DIR; };
+		F552C29492A6ED8EBD8C2948 /* ActivityKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = ActivityKit.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk/System/Library/Frameworks/ActivityKit.framework; sourceTree = DEVELOPER_DIR; };
 		C2909E3C771038A6457D133F /* MinimalClockWidgetBundle.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MinimalClockWidgetBundle.swift; sourceTree = "<group>"; };
 		E7E30BA02BB5C429B7BF7665 /* CountdownsView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CountdownsView.swift; sourceTree = "<group>"; };
 		FC27D8428A71603CC8885509 /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
@@ -188,6 +198,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				78A318202AECB46A00862997 /* FlutterGeneratedPluginSwiftPackage in Frameworks */,
+				2076FFFFAD8B889A8CD79391 /* ActivityKit.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -197,6 +208,7 @@
 			files = (
 				A23773472006D5091BF72F00 /* Foundation.framework in Frameworks */,
 				FBD8CC5F496699E997D4762B /* WidgetKit.framework in Frameworks */,
+				F8E43AA4B9BD6BF7D2B90D4B /* ActivityKit.framework in Frameworks */,
 				23492DA407934AEB3884B582 /* SwiftUI.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -307,6 +319,8 @@
 				1498D2321E8E86230040F4C2 /* GeneratedPluginRegistrant.h */,
 				1498D2331E8E89220040F4C2 /* GeneratedPluginRegistrant.m */,
 				74858FAE1ED2DC5600515810 /* AppDelegate.swift */,
+				83CD39AF75993BF4E264E02E /* TimerActivityAttributes.swift */,
+				44CD64B817FC530297DBEFD3 /* LiveActivityManager.swift */,
 				7884E8672EC3CC0400C636F2 /* SceneDelegate.swift */,
 				74858FAD1ED2DC5600515810 /* Runner-Bridging-Header.h */,
 				0D1F597F58CD73638A9CF52D /* gong.caf */,
@@ -343,6 +357,7 @@
 				0C69789192CE46A6B1440A5A /* CountdownWidget.swift */,
 				CC6B4F9E6547480E9CEB1EC5 /* AnalogClockWidget.swift */,
 				C2909E3C771038A6457D133F /* MinimalClockWidgetBundle.swift */,
+				4497A240B8BF57BFC52C3CB8 /* TimerLiveActivity.swift */,
 				3BBF994488A982A5F9B009BA /* Info.plist */,
 				E4C3C4C72ADC4904852D0315 /* MinimalClockWidget.entitlements */,
 			);
@@ -355,6 +370,7 @@
 			children = (
 				834EBFD5DC9C943675F0ED7B /* Foundation.framework */,
 				C095F72BC6CD23A4E0CA3F5C /* WidgetKit.framework */,
+				F552C29492A6ED8EBD8C2948 /* ActivityKit.framework */,
 				969DE9CEF3F69F9F1192D7FD /* SwiftUI.framework */,
 			);
 			name = iOS;
@@ -626,6 +642,8 @@
 			buildActionMask = 2147483647;
 			files = (
 				74858FAF1ED2DC5600515810 /* AppDelegate.swift in Sources */,
+				F8DF07E5048C10CE612F592C /* TimerActivityAttributes.swift in Sources */,
+				11DDF4217AEF9EBBB74E85C2 /* LiveActivityManager.swift in Sources */,
 				1498D2341E8E89220040F4C2 /* GeneratedPluginRegistrant.m in Sources */,
 				7884E8682EC3CC0700C636F2 /* SceneDelegate.swift in Sources */,
 			);
@@ -639,6 +657,8 @@
 				5E8620489D3547368263B9D4 /* CountdownWidget.swift in Sources */,
 				03363D72D7F34AC4990029C5 /* AnalogClockWidget.swift in Sources */,
 				8A0E7FAB7A7D5668C20E6084 /* MinimalClockWidgetBundle.swift in Sources */,
+				B20AF1396F156FD4F7ADE652 /* TimerActivityAttributes.swift in Sources */,
+				2511EEA50679481767F8EFCB /* TimerLiveActivity.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

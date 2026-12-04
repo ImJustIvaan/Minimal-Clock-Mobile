@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../services/live_activity_service.dart';
 import '../services/notification_service.dart';
 
 enum TimerStatus { idle, running, paused, finished }
@@ -79,6 +80,11 @@ class TimerNotifier extends Notifier<TimerState> with WidgetsBindingObserver {
     state = state.copyWith(status: TimerStatus.running);
     _ticker = Timer.periodic(const Duration(seconds: 1), (_) => _tick());
     NotificationService.instance.scheduleTimerNotification(state.remaining);
+    LiveActivityService.instance.start(
+      title: 'Timer',
+      endDate: _endTime!,
+      total: state.total,
+    );
   }
 
   void pause() {
@@ -86,6 +92,7 @@ class TimerNotifier extends Notifier<TimerState> with WidgetsBindingObserver {
     _endTime = null;
     state = state.copyWith(status: TimerStatus.paused);
     NotificationService.instance.cancelTimerNotification();
+    LiveActivityService.instance.pause(remaining: state.remaining);
   }
 
   void resume() {
@@ -93,6 +100,7 @@ class TimerNotifier extends Notifier<TimerState> with WidgetsBindingObserver {
     state = state.copyWith(status: TimerStatus.running);
     _ticker = Timer.periodic(const Duration(seconds: 1), (_) => _tick());
     NotificationService.instance.scheduleTimerNotification(state.remaining);
+    LiveActivityService.instance.resume(endDate: _endTime!);
   }
 
   void reset() {
@@ -101,6 +109,7 @@ class TimerNotifier extends Notifier<TimerState> with WidgetsBindingObserver {
     state = TimerState(
         total: state.total, remaining: state.total, status: TimerStatus.idle);
     NotificationService.instance.cancelTimerNotification();
+    LiveActivityService.instance.end();
   }
 
   void _tick() {
@@ -123,6 +132,7 @@ class TimerNotifier extends Notifier<TimerState> with WidgetsBindingObserver {
     NotificationService.instance
       ..cancelTimerNotification()
       ..showTimerFinished();
+    LiveActivityService.instance.end();
   }
 }
 

@@ -9,5 +9,8 @@ struct MinimalClockWidgetBundle: WidgetBundle {
         if #available(iOS 17.0, *) {
             CountdownWidget()
         }
+        if #available(iOS 16.1, *) {
+            TimerLiveActivity()
+        }
     }
 }
