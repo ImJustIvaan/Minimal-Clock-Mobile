@@ -12,7 +12,14 @@ const String kCountdownShareBaseUrl = 'https://clock.gominimal.app/?c=';
 
 class CountdownDetailScreen extends ConsumerStatefulWidget {
   final String countdownId;
-  const CountdownDetailScreen({super.key, required this.countdownId});
+  // True when shown as the detail pane of a two-pane master-detail layout
+  // (foldables/tablets) rather than pushed as its own route.
+  final bool embedded;
+  const CountdownDetailScreen({
+    super.key,
+    required this.countdownId,
+    this.embedded = false,
+  });
 
   @override
   ConsumerState<CountdownDetailScreen> createState() =>
@@ -145,6 +152,7 @@ class _CountdownDetailScreenState
 
     return Scaffold(
       appBar: AppBar(
+        automaticallyImplyLeading: !widget.embedded,
         actions: [
           IconButton(
             key: _shareButtonKey,

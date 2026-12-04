@@ -20,6 +20,7 @@ class CountdownTile extends StatefulWidget {
   final bool notify;
   final VoidCallback onTap;
   final VoidCallback? onDelete;
+  final bool selected;
 
   const CountdownTile({
     super.key,
@@ -27,6 +28,7 @@ class CountdownTile extends StatefulWidget {
     required this.notify,
     required this.onTap,
     this.onDelete,
+    this.selected = false,
   });
 
   @override
@@ -54,10 +56,14 @@ class _CountdownTileState extends State<CountdownTile> {
   Widget build(BuildContext context) {
     final color = Theme.of(context).colorScheme.onSurface;
     final remaining = widget.countdown.targetDate.difference(DateTime.now());
-    return InkWell(
+    return Material(
+      color: widget.selected ? color.withOpacity(0.06) : Colors.transparent,
+      borderRadius: BorderRadius.circular(12),
+      child: InkWell(
       onTap: widget.onTap,
+      borderRadius: BorderRadius.circular(12),
       child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 14),
+        padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 8),
         child: Row(
           children: [
             Expanded(
@@ -106,6 +112,7 @@ class _CountdownTileState extends State<CountdownTile> {
             Icon(Icons.chevron_right, color: color.withOpacity(0.25)),
           ],
         ),
+      ),
       ),
     );
   }
