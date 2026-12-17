@@ -1,11 +1,19 @@
 import 'dart:async';
+import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:share_plus/share_plus.dart';
+import '../../core/models/countdown_model.dart';
 import '../../core/providers/countdown_provider.dart';
+import '../../core/providers/entitlement_provider.dart';
 import '../../core/services/notification_service.dart';
+import '../../core/services/sound_service.dart';
+import '../../shared/theme/countdown_customization.dart';
 import '../../shared/widgets/tv_focusable.dart';
+import '../settings/paywall_screen.dart';
+import 'widgets/countdown_celebration.dart';
+import 'widgets/countdown_customize_sheet.dart';
 import 'widgets/countdown_tile.dart';
 
 const String kCountdownShareBaseUrl = 'https://clock.gominimal.app/?c=';
@@ -30,6 +38,7 @@ class _CountdownDetailScreenState
     extends ConsumerState<CountdownDetailScreen> {
   late Timer _timer;
   bool _busy = false;
+  bool _celebrated = false;
   final _shareButtonKey = GlobalKey();
 
   @override
@@ -38,6 +47,20 @@ class _CountdownDetailScreenState
     _timer = Timer.periodic(const Duration(seconds: 1), (_) {
       if (mounted) setState(() {});
     });
+  }
+
+  void _maybeCelebrate(Countdown countdown, Duration remaining) {
+    if (_celebrated || remaining > Duration.zero) return;
+    _celebrated = true;
+    SoundService.instance.playCountdownEndSound(countdown.endSound);
+  }
+
+  Future<void> _openCustomize(Countdown countdown) async {
+    await showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      builder: (_) => CountdownCustomizeSheet(countdown: countdown),
+    );
   }
 
   @override
@@ -62,6 +85,7 @@ class _CountdownDetailScreenState
           countdownId: widget.countdownId,
           title: countdown.title,
           targetDate: countdown.targetDate,
+          endSound: countdown.endSound,
         );
       } else {
         await NotificationService.instance
@@ -146,6 +170,7 @@ class _CountdownDetailScreenState
     final followAsync =
         ref.watch(followByCountdownIdProvider(widget.countdownId));
     final userId = ref.watch(countdownRepositoryProvider).currentUserId;
+    final isPro = ref.watch(isProProvider);
 
     final countdownValue = countdownAsync.valueOrNull;
     final isOwner = countdownValue != null && userId == countdownValue.ownerId;
@@ -154,6 +179,18 @@ class _CountdownDetailScreenState
       appBar: AppBar(
         automaticallyImplyLeading: !widget.embedded,
         actions: [
+          if (isOwner)
+            IconButton(
+              icon: const Icon(Icons.palette_outlined),
+              tooltip: 'Customize',
+              onPressed: countdownValue == null
+                  ? null
+                  : isPro
+                      ? () => _openCustomize(countdownValue)
+                      : () => Navigator.of(context).push(
+                            MaterialPageRoute(builder: (_) => const PaywallScreen()),
+                          ),
+            ),
           IconButton(
             key: _shareButtonKey,
             icon: const Icon(Icons.ios_share),
@@ -170,31 +207,54 @@ class _CountdownDetailScreenState
           ),
         ],
       ),
-      body: SafeArea(
-        child: countdownAsync.when(
-          loading: () => const Center(child: CircularProgressIndicator()),
-          error: (_, __) => Center(
-            child: Text('Countdown not found', style: TextStyle(color: color)),
-          ),
-          data: (countdown) {
-            final remaining = countdown.targetDate.difference(DateTime.now());
-            final isOwner = userId != null && userId == countdown.ownerId;
-            final notify = followAsync.valueOrNull?.notify ?? false;
+      body: countdownAsync.when(
+        loading: () => const Center(child: CircularProgressIndicator()),
+        error: (_, __) => Center(
+          child: Text('Countdown not found', style: TextStyle(color: color)),
+        ),
+        data: (countdown) {
+          final remaining = countdown.targetDate.difference(DateTime.now());
+          final isOwner = userId != null && userId == countdown.ownerId;
+          final notify = followAsync.valueOrNull?.notify ?? false;
+          final accentColor = (countdown.themeColor?.isNotEmpty ?? false)
+              ? (kCountdownThemeColors[countdown.themeColor] ?? color)
+              : color;
+          final hasPhoto = countdown.photoData?.isNotEmpty ?? false;
+          final ended = remaining <= Duration.zero;
+          if (ended) _maybeCelebrate(countdown, remaining);
 
-            return MediaQuery(
-              data: MediaQuery.of(context).copyWith(textScaler: TextScaler.linear(1.0)),
-              child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 32),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
+          return Container(
+            decoration: hasPhoto
+                ? BoxDecoration(
+                    image: DecorationImage(
+                      image: MemoryImage(
+                        base64Decode(countdown.photoData!.split(',').last),
+                      ),
+                      fit: BoxFit.cover,
+                      colorFilter: ColorFilter.mode(
+                        Colors.black.withOpacity(0.45),
+                        BlendMode.darken,
+                      ),
+                    ),
+                  )
+                : null,
+            child: SafeArea(
+              child: Stack(
                 children: [
+                  MediaQuery(
+                    data: MediaQuery.of(context).copyWith(textScaler: TextScaler.linear(1.0)),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 32),
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
                   Text(
                     countdown.title,
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       fontSize: 24,
                       fontWeight: FontWeight.w400,
-                      color: color,
+                      color: hasPhoto ? Colors.white : accentColor,
                     ),
                   ),
                   const SizedBox(height: 24),
@@ -204,13 +264,16 @@ class _CountdownDetailScreenState
                       fontSize: 40,
                       fontWeight: FontWeight.w200,
                       letterSpacing: -1,
-                      color: color,
+                      color: hasPhoto ? Colors.white : accentColor,
                     ),
                   ),
                   const SizedBox(height: 8),
                   Text(
                     '${countdown.targetDate.month}/${countdown.targetDate.day}/${countdown.targetDate.year}',
-                    style: TextStyle(fontSize: 14, color: color.withOpacity(0.4)),
+                    style: TextStyle(
+                      fontSize: 14,
+                      color: hasPhoto ? Colors.white70 : color.withOpacity(0.4),
+                    ),
                   ),
                   const SizedBox(height: 40),
                   TvFocusable(
@@ -261,12 +324,21 @@ class _CountdownDetailScreenState
                       ),
                     ),
                   ),
+                        ],
+                      ),
+                    ),
+                  ),
+                  if (ended)
+                    Positioned.fill(
+                      child: CountdownCelebration(
+                        animation: countdown.endAnimation ?? 'confetti',
+                      ),
+                    ),
                 ],
               ),
-              ),
-            );
-          },
-        ),
+            ),
+          );
+        },
       ),
     );
   }

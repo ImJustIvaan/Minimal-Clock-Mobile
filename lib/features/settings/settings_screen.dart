@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
@@ -6,6 +7,7 @@ import '../../core/models/settings_model.dart';
 import '../../core/providers/entitlement_provider.dart';
 import '../../core/providers/settings_provider.dart';
 import '../../core/services/purchase_service.dart';
+import '../../shared/theme/accent_theme.dart';
 import 'font_picker_screen.dart';
 import 'paywall_screen.dart';
 import 'timezone_picker_screen.dart';
@@ -32,7 +34,7 @@ class _SettingsBody extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final notifier = ref.read(settingsProvider.notifier);
     final color = Theme.of(context).colorScheme.onSurface;
-    final isPro = ref.watch(entitlementProvider).valueOrNull ?? false;
+    final isPro = ref.watch(isProProvider);
 
     void update(AppSettings s) => notifier.save(s);
 
@@ -106,6 +108,14 @@ class _SettingsBody extends ConsumerWidget {
                     max: 120,
                     onChanged: (v) => update(settings.copyWith(clockFontSize: v)),
                   ),
+                  _ThemePresetRow(
+                    value: settings.clockThemePreset,
+                    isPro: isPro,
+                    onChanged: (v) => update(settings.copyWith(clockThemePreset: v)),
+                    onLockedTap: () => Navigator.of(context).push(
+                      MaterialPageRoute(builder: (_) => const PaywallScreen()),
+                    ),
+                  ),
                 ]),
                 _Section(label: 'DISPLAY', children: [
                   _SwitchRow(
@@ -115,13 +125,42 @@ class _SettingsBody extends ConsumerWidget {
                   ),
                 ]),
                 _Section(label: 'NOTIFICATIONS', children: [
-                  _SwitchRow(
+                  _ProGatedSwitchRow(
                     label: 'Hourly Notifier',
                     value: settings.hourlyNotifier,
+                    isPro: isPro,
                     onChanged: (v) => update(settings.copyWith(hourlyNotifier: v)),
+                    onLockedTap: () => Navigator.of(context).push(
+                      MaterialPageRoute(builder: (_) => const PaywallScreen()),
+                    ),
                   ),
+                  if (isPro && settings.hourlyNotifier) ...[
+                    _TextEditRow(
+                      label: 'Message',
+                      value: settings.hourlyNotifierMessage,
+                      onChanged: (v) => update(settings.copyWith(
+                        hourlyNotifierMessage: v.isEmpty
+                            ? "It's the top of the hour."
+                            : v,
+                      )),
+                    ),
+                    _SegmentedRow<String>(
+                      label: 'Sound',
+                      value: settings.hourlyNotifierSound,
+                      options: const {'gong': 'Gong', 'default': 'Default'},
+                      onChanged: (v) => update(settings.copyWith(hourlyNotifierSound: v)),
+                    ),
+                  ],
                 ]),
                 const _Section(label: 'SUPPORT THE DEV', children: [_TipJarRow()]),
+                if (kDebugMode)
+                  _Section(label: 'DEBUG', children: [
+                    _SwitchRow(
+                      label: 'Pro (test)',
+                      value: settings.proTestOverride,
+                      onChanged: (v) => update(settings.copyWith(proTestOverride: v)),
+                    ),
+                  ]),
                 _Section(label: 'CREDITS', children: const [
                   _LinkRow(
                     label: 'Made By @ImJustIvaan (a.k.a Ivaan S)',
@@ -411,6 +450,219 @@ class _FontRow extends StatelessWidget {
                 ],
               ),
             ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// A row whose Switch is disabled (and taps the row show the paywall)
+/// when the feature is locked behind Pro.
+class _ProGatedSwitchRow extends StatelessWidget {
+  final String label;
+  final bool value;
+  final bool isPro;
+  final ValueChanged<bool> onChanged;
+  final VoidCallback onLockedTap;
+
+  const _ProGatedSwitchRow({
+    required this.label,
+    required this.value,
+    required this.isPro,
+    required this.onChanged,
+    required this.onLockedTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final color = Theme.of(context).colorScheme.onSurface;
+    return InkWell(
+      onTap: isPro ? null : onLockedTap,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 10),
+        child: Row(
+          children: [
+            Expanded(
+              child: Row(
+                children: [
+                  Text(
+                    label,
+                    style: TextStyle(fontSize: 16, color: color, fontWeight: FontWeight.w300),
+                  ),
+                  if (!isPro) ...[
+                    const SizedBox(width: 8),
+                    Icon(Icons.lock_outline, size: 14, color: color.withOpacity(0.4)),
+                  ],
+                ],
+              ),
+            ),
+            Switch.adaptive(
+              value: isPro && value,
+              onChanged: isPro ? onChanged : null,
+              activeColor: color,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Pro-gated grid of named accent color swatches for the clock/timer/
+/// stopwatch display.
+class _ThemePresetRow extends StatelessWidget {
+  final String value;
+  final bool isPro;
+  final ValueChanged<String> onChanged;
+  final VoidCallback onLockedTap;
+
+  const _ThemePresetRow({
+    required this.value,
+    required this.isPro,
+    required this.onChanged,
+    required this.onLockedTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final color = Theme.of(context).colorScheme.onSurface;
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 10),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Text(
+                'Theme Color',
+                style: TextStyle(fontSize: 16, color: color, fontWeight: FontWeight.w300),
+              ),
+              if (!isPro) ...[
+                const SizedBox(width: 8),
+                Icon(Icons.lock_outline, size: 14, color: color.withOpacity(0.4)),
+              ],
+            ],
+          ),
+          const SizedBox(height: 10),
+          Wrap(
+            spacing: 10,
+            runSpacing: 10,
+            children: [
+              _SwatchDot(
+                color: color.withOpacity(0.5),
+                selected: value.isEmpty,
+                onTap: () => onChanged(''),
+              ),
+              for (final entry in kAccentPresets.entries)
+                _SwatchDot(
+                  color: entry.value,
+                  selected: isPro && value == entry.key,
+                  locked: !isPro,
+                  onTap: isPro ? () => onChanged(entry.key) : onLockedTap,
+                ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _SwatchDot extends StatelessWidget {
+  final Color color;
+  final bool selected;
+  final bool locked;
+  final VoidCallback onTap;
+
+  const _SwatchDot({
+    required this.color,
+    required this.selected,
+    required this.onTap,
+    this.locked = false,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final ringColor = Theme.of(context).colorScheme.onSurface;
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(18),
+      child: Container(
+        width: 36,
+        height: 36,
+        decoration: BoxDecoration(
+          color: color,
+          shape: BoxShape.circle,
+          border: selected ? Border.all(color: ringColor, width: 2) : null,
+        ),
+        child: locked
+            ? const Icon(Icons.lock, size: 14, color: Colors.white70)
+            : null,
+      ),
+    );
+  }
+}
+
+/// Free-text entry row that opens a small dialog to edit the value.
+class _TextEditRow extends StatelessWidget {
+  final String label;
+  final String value;
+  final ValueChanged<String> onChanged;
+
+  const _TextEditRow({
+    required this.label,
+    required this.value,
+    required this.onChanged,
+  });
+
+  Future<void> _edit(BuildContext context) async {
+    final ctrl = TextEditingController(text: value);
+    final result = await showDialog<String>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(label),
+        content: TextField(controller: ctrl, autofocus: true, maxLength: 80),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(),
+            child: const Text('Cancel'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(ctrl.text.trim()),
+            child: const Text('Save'),
+          ),
+        ],
+      ),
+    );
+    if (result != null) onChanged(result);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final color = Theme.of(context).colorScheme.onSurface;
+    return InkWell(
+      onTap: () => _edit(context),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 10),
+        child: Row(
+          children: [
+            Expanded(
+              child: Text(
+                label,
+                style: TextStyle(fontSize: 16, color: color, fontWeight: FontWeight.w300),
+              ),
+            ),
+            Flexible(
+              child: Text(
+                value,
+                textAlign: TextAlign.right,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(fontSize: 13, color: color.withOpacity(0.5)),
+              ),
+            ),
+            const SizedBox(width: 6),
+            Icon(Icons.edit_outlined, size: 16, color: color.withOpacity(0.4)),
           ],
         ),
       ),

@@ -4,6 +4,11 @@ class Countdown {
   final String title;
   final DateTime targetDate;
   final DateTime createdAt;
+  // Pro customization — all null/empty for free countdowns.
+  final String? themeColor;
+  final String? endSound;
+  final String? endAnimation;
+  final String? photoData;
 
   const Countdown({
     required this.id,
@@ -11,6 +16,10 @@ class Countdown {
     required this.title,
     required this.targetDate,
     required this.createdAt,
+    this.themeColor,
+    this.endSound,
+    this.endAnimation,
+    this.photoData,
   });
 
   bool get isPast => targetDate.isBefore(DateTime.now());
@@ -21,6 +30,10 @@ class Countdown {
         title: json['title'] as String,
         targetDate: DateTime.parse(json['target_date'] as String).toLocal(),
         createdAt: DateTime.parse(json['created_at'] as String).toLocal(),
+        themeColor: json['theme_color'] as String?,
+        endSound: json['end_sound'] as String?,
+        endAnimation: json['end_animation'] as String?,
+        photoData: json['photo_data'] as String?,
       );
 }
 

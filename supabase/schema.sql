@@ -121,3 +121,15 @@ create policy "Users can read their own entitlement"
 
 -- No insert/update/delete policy for regular users: only the
 -- verify-purchase Edge Function (using the service-role key) writes here.
+
+-- Pro countdown customization: per-countdown theme color, ending sound,
+-- ending animation, and a background photo. All four are optional/nullable
+-- so free countdowns (and countdowns created before this column existed)
+-- are unaffected; the client only lets Pro users set non-default values.
+-- photo_data is a resized (client-side), base64-encoded JPEG data URI
+-- rather than a Storage object, to avoid needing a separate bucket/policy
+-- set up for this pass.
+alter table public.countdowns add column if not exists theme_color text;
+alter table public.countdowns add column if not exists end_sound text;
+alter table public.countdowns add column if not exists end_animation text;
+alter table public.countdowns add column if not exists photo_data text;

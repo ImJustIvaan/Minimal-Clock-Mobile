@@ -10,6 +10,7 @@ import '../../core/providers/settings_provider.dart';
 import '../../core/providers/ui_visibility_provider.dart';
 import '../settings/paywall_screen.dart';
 import '../settings/timezone_picker_screen.dart';
+import '../../shared/theme/accent_theme.dart';
 import '../../shared/widgets/tv_focusable.dart';
 import 'widgets/animated_digit.dart';
 import 'widgets/world_clock_tile.dart';
@@ -55,7 +56,7 @@ class _ClockScreenState extends ConsumerState<ClockScreen> {
   }
 
   Future<void> _addCity(BuildContext context, AppSettings settings) async {
-    final isPro = ref.read(entitlementProvider).valueOrNull ?? false;
+    final isPro = ref.read(isProProvider);
     if (!isPro && settings.worldClocks.length >= kFreeWorldClockLimit) {
       Navigator.of(context).push(
         MaterialPageRoute(builder: (_) => const PaywallScreen()),
@@ -107,7 +108,12 @@ class _ClockScreenState extends ConsumerState<ClockScreen> {
         final dateStr = DateFormat('MMMM d, yyyy').format(displayNow);
         final weekdayStr = DateFormat('EEEE').format(displayNow);
 
-        final color = Theme.of(context).colorScheme.onSurface;
+        final isPro = ref.watch(isProProvider);
+        final color = resolveAccentColor(
+          context,
+          preset: settings.clockThemePreset,
+          isPro: isPro,
+        );
         final screenWidth = MediaQuery.of(context).size.width;
         final isTablet = screenWidth >= 600;
         final fontSize = isTablet

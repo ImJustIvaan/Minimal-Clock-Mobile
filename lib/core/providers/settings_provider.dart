@@ -20,7 +20,11 @@ class SettingsNotifier extends AsyncNotifier<AppSettings> {
     } catch (_) {
       settings = const AppSettings();
     }
-    NotificationService.instance.setHourlyNotifierEnabled(settings.hourlyNotifier);
+    NotificationService.instance.setHourlyNotifierEnabled(
+      settings.hourlyNotifier,
+      message: settings.hourlyNotifierMessage,
+      sound: settings.hourlyNotifierSound,
+    );
     WatchSyncService.instance.syncNow(
       use24Hour: settings.use24Hour,
       selectedTimezone: settings.selectedTimezone,
@@ -30,7 +34,11 @@ class SettingsNotifier extends AsyncNotifier<AppSettings> {
 
   Future<void> save(AppSettings settings) async {
     state = AsyncData(settings);
-    NotificationService.instance.setHourlyNotifierEnabled(settings.hourlyNotifier);
+    NotificationService.instance.setHourlyNotifierEnabled(
+      settings.hourlyNotifier,
+      message: settings.hourlyNotifierMessage,
+      sound: settings.hourlyNotifierSound,
+    );
     WatchSyncService.instance.syncNow(
       use24Hour: settings.use24Hour,
       selectedTimezone: settings.selectedTimezone,

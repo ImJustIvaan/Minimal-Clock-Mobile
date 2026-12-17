@@ -104,6 +104,11 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
               const SizedBox(height: 16),
               _Benefit(text: 'The full font library', color: color),
               _Benefit(text: 'Unlimited world clocks', color: color),
+              _Benefit(text: 'Custom clock/timer/stopwatch themes', color: color),
+              _Benefit(text: 'Hourly notifier with custom message & sound', color: color),
+              _Benefit(text: 'Custom countdown themes & ending sounds', color: color),
+              _Benefit(text: 'Custom countdown end animations', color: color),
+              _Benefit(text: 'Custom countdown photo backgrounds', color: color),
               const SizedBox(height: 32),
               if (_loading)
                 const Center(child: CircularProgressIndicator())

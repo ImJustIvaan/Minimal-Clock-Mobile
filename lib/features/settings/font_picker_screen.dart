@@ -49,7 +49,7 @@ class _FontPickerScreenState extends ConsumerState<FontPickerScreen> {
   @override
   Widget build(BuildContext context) {
     final color = Theme.of(context).colorScheme.onSurface;
-    final isPro = ref.watch(entitlementProvider).valueOrNull ?? false;
+    final isPro = ref.watch(isProProvider);
     return Scaffold(
       appBar: AppBar(title: const Text('Select Font')),
       body: SafeArea(

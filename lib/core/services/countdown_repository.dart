@@ -46,6 +46,33 @@ class CountdownRepository {
     await _client.from('countdowns').delete().eq('id', id);
   }
 
+  /// Updates a countdown's Pro customization (theme color, ending sound,
+  /// ending animation, background photo). Pass an explicit empty string to
+  /// clear a field; null leaves it unchanged.
+  Future<Countdown> updateCountdownCustomization(
+    String id, {
+    String? themeColor,
+    String? endSound,
+    String? endAnimation,
+    String? photoData,
+  }) async {
+    final updates = <String, dynamic>{};
+    if (themeColor != null) updates['theme_color'] = themeColor.isEmpty ? null : themeColor;
+    if (endSound != null) updates['end_sound'] = endSound.isEmpty ? null : endSound;
+    if (endAnimation != null) {
+      updates['end_animation'] = endAnimation.isEmpty ? null : endAnimation;
+    }
+    if (photoData != null) updates['photo_data'] = photoData.isEmpty ? null : photoData;
+    if (updates.isEmpty) return fetchCountdown(id);
+    final row = await _client
+        .from('countdowns')
+        .update(updates)
+        .eq('id', id)
+        .select()
+        .single();
+    return Countdown.fromJson(row);
+  }
+
   Future<CountdownFollow?> fetchFollow(String countdownId) async {
     final userId = currentUserId;
     if (userId == null) return null;

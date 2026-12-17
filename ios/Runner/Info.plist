@@ -26,6 +26,8 @@
 	<true/>
 	<key>NSNotificationUsageDescription</key>
 	<string>Used to alert you when the timer finishes.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Used to choose a background photo for a Pro countdown.</string>
 	<key>NSSupportsLiveActivities</key>
 	<true/>
 	<key>UILaunchStoryboardName</key>

@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../core/providers/entitlement_provider.dart';
 import '../../core/providers/settings_provider.dart';
 import '../../core/providers/stopwatch_provider.dart';
 import '../../core/providers/timer_provider.dart';
+import '../../shared/theme/accent_theme.dart';
 import '../../shared/widgets/tv_focusable.dart';
 import 'widgets/duration_picker.dart';
 import 'widgets/stopwatch_display.dart';
@@ -40,8 +42,14 @@ class _TimerScreenState extends ConsumerState<TimerScreen> {
     final notifier = ref.read(timerProvider.notifier);
     final stopwatchState = ref.watch(stopwatchProvider);
     final stopwatchNotifier = ref.read(stopwatchProvider.notifier);
-    final color = Theme.of(context).colorScheme.onSurface;
-    final is24Hour = ref.watch(settingsProvider).valueOrNull?.use24Hour ?? false;
+    final settings = ref.watch(settingsProvider).valueOrNull;
+    final isPro = ref.watch(isProProvider);
+    final color = resolveAccentColor(
+      context,
+      preset: settings?.clockThemePreset ?? '',
+      isPro: isPro,
+    );
+    final is24Hour = settings?.use24Hour ?? false;
     final isStopwatch = _mode == _TimerInputMode.stopwatch;
     final isIdle = isStopwatch
         ? stopwatchState.status == StopwatchStatus.idle

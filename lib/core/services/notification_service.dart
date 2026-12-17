@@ -131,7 +131,14 @@ class NotificationService {
   /// per hour, is what actually gets a genuine "on the hour" chime, and it
   /// still relies on the OS's own scheduling (not a live Dart Timer), so it
   /// keeps firing while the app is backgrounded or not running at all.
-  Future<void> setHourlyNotifierEnabled(bool enabled) async {
+  /// [message] and [sound] ('gong' for the bundled chime, anything else for
+  /// the platform default sound) are Pro customizations — callers are
+  /// expected to only pass non-defaults when the user is actually Pro.
+  Future<void> setHourlyNotifierEnabled(
+    bool enabled, {
+    String message = "It's the top of the hour.",
+    String sound = 'gong',
+  }) async {
     await _plugin.cancel(_legacyHourlyNotifierId); // cleanup from the old scheme
     if (!enabled) {
       for (var h = 0; h < 24; h++) {
@@ -139,23 +146,24 @@ class NotificationService {
       }
       return;
     }
-    const androidDetails = AndroidNotificationDetails(
-      // New channel id: Android notification channels are immutable once
-      // created, so changing the sound on the existing 'hourly_channel'
-      // wouldn't take effect on devices that already created it.
-      'hourly_channel_v2',
+    final useGong = sound == 'gong';
+    final androidDetails = AndroidNotificationDetails(
+      // Distinct channel id per sound choice: Android notification channels
+      // are immutable once created, so changing the sound on an existing
+      // channel id wouldn't take effect on devices that already created it.
+      useGong ? 'hourly_channel_v2' : 'hourly_channel_default_sound',
       'Hourly Notifier',
       channelDescription: "Notifies you every hour on the hour",
       importance: Importance.defaultImportance,
       priority: Priority.defaultPriority,
       playSound: true,
-      sound: RawResourceAndroidNotificationSound('gong'),
+      sound: useGong ? const RawResourceAndroidNotificationSound('gong') : null,
     );
-    const iosDetails = DarwinNotificationDetails(
+    final iosDetails = DarwinNotificationDetails(
       presentAlert: true,
       presentBadge: true,
       presentSound: true,
-      sound: 'gong.caf',
+      sound: useGong ? 'gong.caf' : null,
     );
     final now = tz.TZDateTime.now(tz.local);
     for (var h = 0; h < 24; h++) {
@@ -164,9 +172,9 @@ class NotificationService {
       await _plugin.zonedSchedule(
         _hourlyNotifierBaseId + h,
         'Minimal Clock',
-        "It's the top of the hour.",
+        message,
         scheduled,
-        const NotificationDetails(android: androidDetails, iOS: iosDetails),
+        NotificationDetails(android: androidDetails, iOS: iosDetails),
         androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
         matchDateTimeComponents: DateTimeComponents.time,
         uiLocalNotificationDateInterpretation:
@@ -186,17 +194,21 @@ class NotificationService {
     return hash;
   }
 
+  /// [endSound] is a Pro customization ('gong' for the bundled chime,
+  /// anything else — including 'default'/null — for the platform default).
   Future<void> scheduleCountdownNotification({
     required String countdownId,
     required String title,
     required DateTime targetDate,
+    String? endSound,
   }) async {
     final id = _countdownNotificationId(countdownId);
     if (targetDate.isBefore(DateTime.now())) return;
     final scheduled = tz.TZDateTime.from(targetDate, tz.local);
+    final useGong = endSound == 'gong';
 
-    const androidDetails = AndroidNotificationDetails(
-      'countdown_channel',
+    final androidDetails = AndroidNotificationDetails(
+      useGong ? 'countdown_channel_gong' : 'countdown_channel',
       'Countdowns',
       channelDescription: 'Notifies you when a countdown ends',
       importance: Importance.max,
@@ -204,11 +216,13 @@ class NotificationService {
       playSound: true,
       enableVibration: true,
       fullScreenIntent: true,
+      sound: useGong ? const RawResourceAndroidNotificationSound('gong') : null,
     );
-    const iosDetails = DarwinNotificationDetails(
+    final iosDetails = DarwinNotificationDetails(
       presentAlert: true,
       presentBadge: true,
       presentSound: true,
+      sound: useGong ? 'gong.caf' : null,
     );
 
     await _plugin.zonedSchedule(
@@ -216,7 +230,7 @@ class NotificationService {
       title,
       "It's time!",
       scheduled,
-      const NotificationDetails(android: androidDetails, iOS: iosDetails),
+      NotificationDetails(android: androidDetails, iOS: iosDetails),
       androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
       uiLocalNotificationDateInterpretation:
           UILocalNotificationDateInterpretation.absoluteTime,

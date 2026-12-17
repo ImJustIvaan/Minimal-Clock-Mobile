@@ -12,6 +12,16 @@ class AppSettings {
   final String selectedTimezone;
   final String clockFontFamily;
   final List<String> worldClocks;
+  // Local-only Pro test flag — not reachable in release builds. Replaced by
+  // (or combined with) real subscription status once payments are wired up;
+  // see entitlementProvider / isProProvider.
+  final bool proTestOverride;
+  // A kAccentPresets key (Sunset/Ocean/Forest/Berry/Graphite), or '' for the
+  // default theme color. Pro-only.
+  final String clockThemePreset;
+  final String hourlyNotifierMessage;
+  // A kHourlyNotifierSounds key. Pro-only.
+  final String hourlyNotifierSound;
 
   const AppSettings({
     this.themeMode = ThemeMode.system,
@@ -25,6 +35,10 @@ class AppSettings {
     this.selectedTimezone = '',
     this.clockFontFamily = '',
     this.worldClocks = const [],
+    this.proTestOverride = false,
+    this.clockThemePreset = '',
+    this.hourlyNotifierMessage = "It's the top of the hour.",
+    this.hourlyNotifierSound = 'gong',
   });
 
   AppSettings copyWith({
@@ -39,6 +53,10 @@ class AppSettings {
     String? selectedTimezone,
     String? clockFontFamily,
     List<String>? worldClocks,
+    bool? proTestOverride,
+    String? clockThemePreset,
+    String? hourlyNotifierMessage,
+    String? hourlyNotifierSound,
   }) {
     return AppSettings(
       themeMode: themeMode ?? this.themeMode,
@@ -52,6 +70,10 @@ class AppSettings {
       selectedTimezone: selectedTimezone ?? this.selectedTimezone,
       clockFontFamily: clockFontFamily ?? this.clockFontFamily,
       worldClocks: worldClocks ?? this.worldClocks,
+      proTestOverride: proTestOverride ?? this.proTestOverride,
+      clockThemePreset: clockThemePreset ?? this.clockThemePreset,
+      hourlyNotifierMessage: hourlyNotifierMessage ?? this.hourlyNotifierMessage,
+      hourlyNotifierSound: hourlyNotifierSound ?? this.hourlyNotifierSound,
     );
   }
 
@@ -67,6 +89,10 @@ class AppSettings {
         'selectedTimezone': selectedTimezone,
         'clockFontFamily': clockFontFamily,
         'worldClocks': worldClocks,
+        'proTestOverride': proTestOverride,
+        'clockThemePreset': clockThemePreset,
+        'hourlyNotifierMessage': hourlyNotifierMessage,
+        'hourlyNotifierSound': hourlyNotifierSound,
       };
 
   factory AppSettings.fromJson(Map<String, dynamic> json) => AppSettings(
@@ -84,5 +110,10 @@ class AppSettings {
                 ?.map((e) => e as String)
                 .toList() ??
             const [],
+        proTestOverride: json['proTestOverride'] as bool? ?? false,
+        clockThemePreset: json['clockThemePreset'] as String? ?? '',
+        hourlyNotifierMessage: json['hourlyNotifierMessage'] as String? ??
+            "It's the top of the hour.",
+        hourlyNotifierSound: json['hourlyNotifierSound'] as String? ?? 'gong',
       );
 }
