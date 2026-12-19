@@ -14,7 +14,8 @@ final class LiveActivityManager {
     static let shared = LiveActivityManager()
 
     // Stored as Any so this class itself needs no @available annotation —
-    // Activity<T> is only available iOS 16.1+, but the class has to exist
+    // Activity<T> is only available iOS 16.2+ (the ActivityContent-based
+    // request/update/end APIs used below), but the class has to exist
     // (and its method channel has to register) on every iOS version this
     // app supports.
     private var activity: Any?
@@ -31,7 +32,7 @@ final class LiveActivityManager {
 
     private func handle(_ call: FlutterMethodCall, result: @escaping FlutterResult) {
         #if canImport(ActivityKit)
-        guard #available(iOS 16.1, *) else {
+        guard #available(iOS 16.2, *) else {
             result(nil) // Older iOS: silently no-op, the timer still works without one.
             return
         }
@@ -80,7 +81,7 @@ final class LiveActivityManager {
     }
 
     #if canImport(ActivityKit)
-    @available(iOS 16.1, *)
+    @available(iOS 16.2, *)
     private func start(title: String, endDate: Date, totalSeconds: Double) {
         end() // Replace any existing activity rather than stacking a second one.
         let attributes = TimerActivityAttributes(title: title)
@@ -95,7 +96,7 @@ final class LiveActivityManager {
         }
     }
 
-    @available(iOS 16.1, *)
+    @available(iOS 16.2, *)
     private func pause(remaining: Double) {
         guard let activity = activity as? Activity<TimerActivityAttributes> else { return }
         let state = TimerActivityAttributes.ContentState(
@@ -107,7 +108,7 @@ final class LiveActivityManager {
         Task { await activity.update(.init(state: state, staleDate: nil)) }
     }
 
-    @available(iOS 16.1, *)
+    @available(iOS 16.2, *)
     private func resume(endDate: Date) {
         guard let activity = activity as? Activity<TimerActivityAttributes> else { return }
         let state = TimerActivityAttributes.ContentState(
@@ -119,7 +120,7 @@ final class LiveActivityManager {
         Task { await activity.update(.init(state: state, staleDate: nil)) }
     }
 
-    @available(iOS 16.1, *)
+    @available(iOS 16.2, *)
     private func end() {
         guard let activity = activity as? Activity<TimerActivityAttributes> else { return }
         Task { await activity.end(nil, dismissalPolicy: .immediate) }
