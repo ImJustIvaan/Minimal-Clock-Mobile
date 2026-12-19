@@ -183,13 +183,11 @@ class _CountdownDetailScreenState
             IconButton(
               icon: const Icon(Icons.palette_outlined),
               tooltip: 'Customize',
-              onPressed: countdownValue == null
-                  ? null
-                  : isPro
-                      ? () => _openCustomize(countdownValue)
-                      : () => Navigator.of(context).push(
-                            MaterialPageRoute(builder: (_) => const PaywallScreen()),
-                          ),
+              onPressed: isPro
+                  ? () => _openCustomize(countdownValue)
+                  : () => Navigator.of(context).push(
+                        MaterialPageRoute(builder: (_) => const PaywallScreen()),
+                      ),
             ),
           IconButton(
             key: _shareButtonKey,
