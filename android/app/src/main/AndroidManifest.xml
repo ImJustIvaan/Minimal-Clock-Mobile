@@ -53,6 +53,20 @@
                 <data android:scheme="minimalclock" android:host="countdown"/>
             </intent-filter>
         </activity>
+        <!-- flutter_authgear: routes the Authgear hosted-login redirect back
+             into the app. The scheme matches the Authorized Redirect URI
+             registered on this app's Authgear Client Application
+             (com.ImJustIvaan.MimClock://host/path, same value used on iOS). -->
+        <activity
+            android:name="com.authgear.flutter.OAuthCoordinatorActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:scheme="com.ImJustIvaan.MimClock" android:host="host"/>
+            </intent-filter>
+        </activity>
         <receiver
             android:name=".MinimalClockWidgetProvider"
             android:exported="false">

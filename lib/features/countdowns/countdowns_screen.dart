@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/providers/auth_provider.dart';
 import '../../core/providers/countdown_provider.dart';
+import '../../core/services/authgear_service.dart';
 import '../../core/services/notification_service.dart';
 import '../../core/services/supabase_service.dart';
 import '../../shared/layout/breakpoints.dart';
@@ -195,7 +196,7 @@ class _CountdownsListState extends ConsumerState<_CountdownsList> {
           IconButton(
             icon: const Icon(Icons.logout),
             tooltip: 'Sign out',
-            onPressed: () => SupabaseService.client.auth.signOut(),
+            onPressed: () => AuthgearService.instance.signOut(),
           ),
         ],
       ),

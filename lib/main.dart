@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'core/providers/settings_provider.dart';
+import 'core/services/authgear_service.dart';
 import 'core/services/countdown_repository.dart';
 import 'core/services/countdown_widget_sync_service.dart';
 import 'core/services/deep_link_service.dart';
@@ -25,6 +26,7 @@ void main() async {
   ]);
 
   await SupabaseService.init();
+  await AuthgearService.instance.configure();
   await NotificationService.instance.init();
   PurchaseService.instance.init();
 
